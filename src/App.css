@@ -1,0 +1,459 @@
+:root {
+  /* Color Palette */
+  --primary: #2563eb;       /* Modern Royal Blue */
+  --primary-dark: #1e40af;
+  --accent: #f97316;        /* Party Orange for Buttons */
+  --accent-hover: #ea580c;
+  --bg-body: #f3f4f6;       /* Light Gray Background */
+  --bg-card: #ffffff;
+  --text-main: #1f2937;     /* Soft Black */
+  --text-light: #6b7280;    /* Gray text */
+  --success: #10b981;       /* Green for Money */
+  --danger: #ef4444;        /* Red for Remove */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Main Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- HEADER --- */
+.header {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* text-align: center; */
+  box-shadow: var(--shadow-sm);
+}
+
+.header-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  flex: 1;
+}
+
+.header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.header strong {
+  color: var(--text-main);
+}
+
+/* --- CONTENT AREA --- */
+.main-content {
+  padding: 1.5rem;
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Category Tabs */
+.category-tabs-wrapper{
+    position: relative;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem 1rem 0.25rem;
+  margin-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+  -ms-overflow-style: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: 6px;
+}
+
+.category-tabs::-webkit-scrollbar-track {
+  background: transparent; 
+}
+
+.category-tabs::-webkit-scrollbar-thumb {
+  background-color: #d1d5db; /* Light gray handle */
+  border-radius: 20px;
+}
+
+/* LEFT fade */
+.category-tabs-wrapper::before,
+.category-tabs-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.category-tabs-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-body), transparent);
+}
+
+.category-tabs-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-body), transparent);
+}
+
+.tab-btn {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px; /* Pill shape */
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:hover {
+  background-color: #f9fafb;
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #f3f4f6;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #e5e7eb;
+}
+
+.product-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+  flex-grow: 1; /* Pushes price to bottom */
+  line-height: 1.4;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 1rem;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.product-card button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.product-card button:hover {
+  background-color: var(--primary-dark);
+}
+
+.product-card button:active {
+  transform: scale(0.95);
+}
+
+/* --- CART SECTION --- */
+.cart-section {
+  background: white;
+  padding: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-section h2 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem 0;
+  color: var(--primary);
+}
+
+.empty-cart {
+  color: var(--text-light);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 40vh; /* Limits height on mobile */
+}
+
+.cart-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.cart-list li span:first-child {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.cart-item-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cart-item-right span {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.remove-btn {
+  background: #fee2e2;
+  color: var(--danger);
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.remove-btn:hover {
+  background: #fecaca;
+}
+
+.total-box {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid #f3f4f6;
+  background: white;
+}
+
+.total-box h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.policy-text {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin: 0.5rem 0 1rem;
+}
+
+.checkout-btn {
+  width: 100%;
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-btn:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px -1px rgba(16, 185, 129, 0.5);
+}
+
+.checkout-btn:active {
+  transform: translateY(0);
+}
+
+/* --- DESKTOP VIEW (Width > 900px) --- */
+@media (min-width: 900px) {
+  .app-container {
+    flex-direction: row;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: none; /* Hide top header on desktop if you prefer sidebar layout, OR keep it */
+  }
+  
+  /* Let's keep the header but make it full width */
+  .header {
+    display: block;
+    position: fixed;
+    width: 100%;
+    left: 0;
+  }
+
+  .main-content {
+    margin-top: 80px; /* Offset for fixed header */
+    width: 65%;
+    padding-right: 2rem;
+  }
+
+  .cart-section {
+    width: 35%;
+    height: calc(100vh - 100px); /* Fill screen height minus header margin */
+    position: sticky;
+    top: 90px; /* Below header */
+    border-top: none;
+    border-left: 1px solid #e5e7eb;
+    border-radius: var(--radius);
+    margin: 90px 20px 0 0; /* Align with top */
+    box-shadow: var(--shadow-md);
+  }
+  
+  .cart-list {
+    max-height: 100%; /* Fill available space */
+  }
+}
+
+
+/* Use Flexbox to put Title on left, Button on right */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  /* Allow text to shrink slightly on very small phones */
+  flex: 1; 
+}
+
+/* The New Mobile Cart Button */
+.mobile-cart-btn {
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  animation: popIn 0.3s ease;
+  white-space: nowrap;
+}
+
+.mobile-cart-btn:active {
+  transform: scale(0.95);
+}
+
+/* Animation to make it pop when it appears */
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* --- HIDE ON DESKTOP --- */
+@media (min-width: 900px) {
+  .mobile-cart-btn {
+    display: none; /* Hide button on desktop */
+  }
+}
