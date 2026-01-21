@@ -1,16 +1,24 @@
-# React + Vite
+# Rentas Andy & Emi - Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive product catalog and quoting application for an event rental business. This project digitizes a traditional PDF catalog into an interactive web experience, allowing customers to build packages and send orders directly via WhatsApp.
 
-Currently, two official plugins are available:
+![Project Status](https://img.shields.io/badge/status-live-success) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Key Features
 
-## React Compiler
+* **Interactive Catalog:** Browsable inventory including Chairs, Tables, Tents, and Inflatables.
+* **Package Management:** Categorized filtered views for "Basic Packages," "Garden Packages," and "All-Inclusive".
+* **Smart Shopping Cart:**
+    * **Mobile:** Sticky bottom bar for easy access on small screens.
+    * **Desktop:** Sidebar layout for better space utilization.
+* **WhatsApp Checkout:** Automatically formats the selected items and total price into a pre-filled WhatsApp message for immediate booking.
+* **Responsive Design:** Optimized for seamless performance on mobile phones and desktop computers.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+* **Frontend Library:** [React](https://reactjs.org/)
+* **Build Tool:** [Vite](https://vitejs.dev/)
+* **Styling:** CSS3 (Flexbox, CSS Grid, Media Queries)
+* **Data:** Static JSON (No backend required)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Made with ❤️ by Jesús Ramírez
